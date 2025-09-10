@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tax Guide — Water & Software Incomes</title>
+  <meta name="description" content="A simple, responsive guide to tax rules and examples for water-related businesses and software income." />
+  <style>
+    :root{
+      --accent:#0b7dda;
+      --muted:#666;
+      --bg:#f7f9fc;
+      --card:#fff;
+      --max:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.5}
+    .wrap{max-width:var(--max);margin:24px auto;padding:20px}
+    header{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2db57a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{margin:6px 0;color:var(--muted)}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+    nav a{background:var(--card);padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--accent);box-shadow:0 1px 4px rgba(16,24,40,0.04)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    main{min-height:320px}
+    aside{position:relative}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(11,45,80,0.06)}
+    section{margin-bottom:16px}
+    h2{margin-top:0}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    table th, table td{padding:8px;border:1px solid #eee;text-align:left}
+    .calc{display:grid;gap:8px}
+    label{font-size:0.9rem}
+    input[type="number"], input[type="password"], input[type="text"], select, textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd}
+    button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .muted{color:var(--muted);font-size:0.9rem}
+    footer{margin-top:22px;color:var(--muted);font-size:0.9rem;text-align:center}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}aside{order:2}}
+
+    /* login overlay */
+    #login_overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:1000;}
+    #login_overlay .card{max-width:360px;width:100%}
+    #login_overlay.hidden{display:none}
+  </style>
+</head>
+<body>
+  <div id="login_overlay">
+    <div class="card">
+      <h2>Login</h2>
+      <p class="muted">Enter your details to continue</p>
+      <label>Email: <input id="login_email" type="text"></label>
+      <label>Password: <input id="login_pass" type="password"></label>
+      <button onclick="doLogin()">Login</button>
+      <div id="login_msg" class="muted" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="wrap" id="site_content" style="display:none">
+    <header>
+      <div class="logo">TG</div>
+      <div>
+        <h1>Tax Guide — Water & Software Incomes</h1>
+        <p class="lead">Clear, practical explanations and calculators for taxes on water business incomes and software / digital services.</p>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#water">Water Income</a>
+      <a href="#software">Software Income</a>
+      <a href="#examples">Examples</a>
+      <a href="#faq">FAQ</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <div class="grid">
+      <main>
+        <!-- existing content (intro, water, software, examples, faq, resources) -->
+        <section id="intro" class="card">
+          <h2>Welcome</h2>
+          <p>You are logged in. Explore tax guidance below.</p>
+        </section>
+      </main>
+      <aside>
+        <div class="card">
+          <h3>Quick links</h3>
+          <ul>
+            <li><a href="#water">Water income guidance</a></li>
+            <li><a href="#software">Software guidance</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Built for education — customise for your country's rules.
+    </footer>
+  </div>
+
+  <script>
+    function doLogin(){
+      const email=document.getElementById('login_email').value.trim();
+      const pass=document.getElementById('login_pass').value.trim();
+      if(email && pass){
+        document.getElementById('login_msg').innerText='Login successful (demo)';
+        setTimeout(()=>{
+          document.getElementById('login_overlay').classList.add('hidden');
+          document.getElementById('site_content').style.display='block';
+        },600);
+      } else {
+        document.getElementById('login_msg').innerText='Please enter email and password';
+      }
+    }
+  </script>
+</body>
+</html>
